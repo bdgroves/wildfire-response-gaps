@@ -1,8 +1,8 @@
 {
-  "n_total": 1516,
-  "n_active": 1330,
-  "n_contained": 186,
-  "total_acres": 3677240.0,
+  "n_total": 1518,
+  "n_active": 1343,
+  "n_contained": 175,
+  "total_acres": 3676935.4,
   "median_dist": 10.6,
   "n_over_50": 133,
   "pct_over_50": 8.8,
@@ -18,17 +18,17 @@
     },
     {
       "state": "Oregon",
-      "n_fires": 501,
-      "n_active": 429,
-      "total_acres": 2383619.9,
-      "median_dist": 20.9,
+      "n_fires": 502,
+      "n_active": 438,
+      "total_acres": 2383516.7,
+      "median_dist": 21.0,
       "pct_over_50": 25.3
     },
     {
       "state": "California",
-      "n_fires": 377,
-      "n_active": 324,
-      "total_acres": 379569.5,
+      "n_fires": 378,
+      "n_active": 328,
+      "total_acres": 379368.0,
       "median_dist": 7.7,
       "pct_over_50": 0.3
     }
@@ -37,8 +37,8 @@
     {
       "nearest_station_name": "City of Antelope Fire Department Fire Station",
       "n_fires": 47,
-      "n_active": 36,
-      "total_acres": 186267.2,
+      "n_active": 33,
+      "total_acres": 186265.6,
       "mean_dist": 64.4,
       "max_dist": 140.2,
       "states": "Oregon"
@@ -55,8 +55,8 @@
     {
       "nearest_station_name": "Frenchglen Fire Guard Station",
       "n_fires": 32,
-      "n_active": 20,
-      "total_acres": 277821.4,
+      "n_active": 23,
+      "total_acres": 277821.5,
       "mean_dist": 64.9,
       "max_dist": 137.8,
       "states": "Oregon"
@@ -87,5 +87,5 @@
     "or_gap_in_rfpa_pct": 98.4,
     "total_acres_covered": 38730452.0
   },
-  "generated_at": "2026-11-29T21:07:36+00:00"
+  "generated_at": "2026-12-01T03:30:19+00:00"
 }
