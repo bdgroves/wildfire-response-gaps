@@ -1,8 +1,8 @@
 {
-  "n_total": 1518,
-  "n_active": 1343,
-  "n_contained": 175,
-  "total_acres": 3676935.4,
+  "n_total": 1520,
+  "n_active": 1348,
+  "n_contained": 172,
+  "total_acres": 3676990.3,
   "median_dist": 10.6,
   "n_over_50": 133,
   "pct_over_50": 8.8,
@@ -18,16 +18,16 @@
     },
     {
       "state": "Oregon",
-      "n_fires": 502,
-      "n_active": 438,
-      "total_acres": 2383516.7,
-      "median_dist": 21.0,
-      "pct_over_50": 25.3
+      "n_fires": 504,
+      "n_active": 441,
+      "total_acres": 2383571.6,
+      "median_dist": 20.9,
+      "pct_over_50": 25.2
     },
     {
       "state": "California",
       "n_fires": 378,
-      "n_active": 328,
+      "n_active": 330,
       "total_acres": 379368.0,
       "median_dist": 7.7,
       "pct_over_50": 0.3
@@ -87,5 +87,5 @@
     "or_gap_in_rfpa_pct": 98.4,
     "total_acres_covered": 38730452.0
   },
-  "generated_at": "2026-12-01T03:30:19+00:00"
+  "generated_at": "2026-12-02T11:32:20+00:00"
 }
