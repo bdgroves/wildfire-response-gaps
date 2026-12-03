@@ -1,9 +1,9 @@
 {
-  "n_total": 1520,
+  "n_total": 1516,
   "n_active": 1348,
-  "n_contained": 172,
-  "total_acres": 3676990.3,
-  "median_dist": 10.6,
+  "n_contained": 168,
+  "total_acres": 3676192.3,
+  "median_dist": 10.5,
   "n_over_50": 133,
   "pct_over_50": 8.8,
   "season_stage": "peak",
@@ -18,11 +18,11 @@
     },
     {
       "state": "Oregon",
-      "n_fires": 504,
+      "n_fires": 500,
       "n_active": 441,
-      "total_acres": 2383571.6,
-      "median_dist": 20.9,
-      "pct_over_50": 25.2
+      "total_acres": 2382773.6,
+      "median_dist": 20.8,
+      "pct_over_50": 25.4
     },
     {
       "state": "California",
@@ -36,10 +36,10 @@
   "top_stations": [
     {
       "nearest_station_name": "City of Antelope Fire Department Fire Station",
-      "n_fires": 47,
+      "n_fires": 43,
       "n_active": 33,
-      "total_acres": 186265.6,
-      "mean_dist": 64.4,
+      "total_acres": 185467.6,
+      "mean_dist": 67.7,
       "max_dist": 140.2,
       "states": "Oregon"
     },
@@ -87,5 +87,5 @@
     "or_gap_in_rfpa_pct": 98.4,
     "total_acres_covered": 38730452.0
   },
-  "generated_at": "2026-12-02T11:32:20+00:00"
+  "generated_at": "2026-12-03T15:33:15+00:00"
 }
