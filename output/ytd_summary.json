@@ -1,8 +1,8 @@
 {
-  "n_total": 1516,
-  "n_active": 1348,
-  "n_contained": 168,
-  "total_acres": 3676192.3,
+  "n_total": 1518,
+  "n_active": 1358,
+  "n_contained": 160,
+  "total_acres": 3676264.5,
   "median_dist": 10.5,
   "n_over_50": 133,
   "pct_over_50": 8.8,
@@ -11,25 +11,25 @@
     {
       "state": "Washington",
       "n_fires": 638,
-      "n_active": 577,
-      "total_acres": 914050.7,
+      "n_active": 586,
+      "total_acres": 914049.4,
       "median_dist": 8.3,
       "pct_over_50": 0.8
     },
     {
       "state": "Oregon",
       "n_fires": 500,
-      "n_active": 441,
+      "n_active": 440,
       "total_acres": 2382773.6,
       "median_dist": 20.8,
       "pct_over_50": 25.4
     },
     {
       "state": "California",
-      "n_fires": 378,
-      "n_active": 330,
-      "total_acres": 379368.0,
-      "median_dist": 7.7,
+      "n_fires": 380,
+      "n_active": 332,
+      "total_acres": 379441.5,
+      "median_dist": 7.8,
       "pct_over_50": 0.3
     }
   ],
@@ -37,7 +37,7 @@
     {
       "nearest_station_name": "City of Antelope Fire Department Fire Station",
       "n_fires": 43,
-      "n_active": 33,
+      "n_active": 34,
       "total_acres": 185467.6,
       "mean_dist": 67.7,
       "max_dist": 140.2,
@@ -46,7 +46,7 @@
     {
       "nearest_station_name": "La Grande Fire House",
       "n_fires": 37,
-      "n_active": 30,
+      "n_active": 29,
       "total_acres": 85587.9,
       "mean_dist": 55.8,
       "max_dist": 129.5,
@@ -64,7 +64,7 @@
     {
       "nearest_station_name": "Stevens County Fire & Rescue Station 2",
       "n_fires": 31,
-      "n_active": 30,
+      "n_active": 31,
       "total_acres": 6771.4,
       "mean_dist": 15.1,
       "max_dist": 35.6,
@@ -73,7 +73,7 @@
     {
       "nearest_station_name": "Arden Fire Station",
       "n_fires": 30,
-      "n_active": 29,
+      "n_active": 30,
       "total_acres": 4571.4,
       "mean_dist": 18.9,
       "max_dist": 40.7,
@@ -87,5 +87,5 @@
     "or_gap_in_rfpa_pct": 98.4,
     "total_acres_covered": 38730452.0
   },
-  "generated_at": "2026-12-03T15:33:15+00:00"
+  "generated_at": "2026-12-04T21:19:52+00:00"
 }
