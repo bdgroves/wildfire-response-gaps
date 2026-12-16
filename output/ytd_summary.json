@@ -1,8 +1,8 @@
 {
   "n_total": 1552,
-  "n_active": 1405,
-  "n_contained": 147,
-  "total_acres": 3676582.4,
+  "n_active": 1407,
+  "n_contained": 145,
+  "total_acres": 3676579.4,
   "median_dist": 10.4,
   "n_over_50": 133,
   "pct_over_50": 8.6,
@@ -11,7 +11,7 @@
     {
       "state": "Washington",
       "n_fires": 642,
-      "n_active": 600,
+      "n_active": 602,
       "total_acres": 914230.8,
       "median_dist": 8.3,
       "pct_over_50": 0.8
@@ -28,7 +28,7 @@
       "state": "California",
       "n_fires": 410,
       "n_active": 364,
-      "total_acres": 379514.2,
+      "total_acres": 379511.2,
       "median_dist": 7.0,
       "pct_over_50": 0.2
     }
@@ -87,5 +87,5 @@
     "or_gap_in_rfpa_pct": 98.4,
     "total_acres_covered": 38730452.0
   },
-  "generated_at": "2026-12-15T10:31:04+00:00"
+  "generated_at": "2026-12-16T06:19:00+00:00"
 }
