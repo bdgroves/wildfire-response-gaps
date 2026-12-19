@@ -11,7 +11,7 @@
     {
       "state": "Washington",
       "n_fires": 642,
-      "n_active": 605,
+      "n_active": 606,
       "total_acres": 914231.5,
       "median_dist": 8.3,
       "pct_over_50": 0.8
@@ -19,7 +19,7 @@
     {
       "state": "Oregon",
       "n_fires": 502,
-      "n_active": 444,
+      "n_active": 443,
       "total_acres": 2383101.2,
       "median_dist": 20.9,
       "pct_over_50": 25.5
@@ -87,5 +87,5 @@
     "or_gap_in_rfpa_pct": 98.4,
     "total_acres_covered": 38730452.0
   },
-  "generated_at": "2026-12-18T17:58:15+00:00"
+  "generated_at": "2026-12-19T17:27:21+00:00"
 }
