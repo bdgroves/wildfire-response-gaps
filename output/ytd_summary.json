@@ -1,7 +1,7 @@
 {
   "n_total": 1563,
-  "n_active": 1425,
-  "n_contained": 138,
+  "n_active": 1426,
+  "n_contained": 137,
   "total_acres": 3676852.0,
   "median_dist": 10.4,
   "n_over_50": 134,
@@ -27,7 +27,7 @@
     {
       "state": "California",
       "n_fires": 419,
-      "n_active": 376,
+      "n_active": 377,
       "total_acres": 379519.2,
       "median_dist": 6.9,
       "pct_over_50": 0.2
@@ -87,5 +87,5 @@
     "or_gap_in_rfpa_pct": 98.4,
     "total_acres_covered": 38730452.0
   },
-  "generated_at": "2026-12-19T17:27:21+00:00"
+  "generated_at": "2026-12-20T17:36:22+00:00"
 }
