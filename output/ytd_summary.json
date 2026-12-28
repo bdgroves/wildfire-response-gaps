@@ -2,7 +2,7 @@
   "n_total": 1572,
   "n_active": 1438,
   "n_contained": 134,
-  "total_acres": 3676858.1,
+  "total_acres": 3676864.0,
   "median_dist": 10.3,
   "n_over_50": 134,
   "pct_over_50": 8.5,
@@ -12,7 +12,7 @@
       "state": "Washington",
       "n_fires": 642,
       "n_active": 606,
-      "total_acres": 914231.5,
+      "total_acres": 914237.4,
       "median_dist": 8.3,
       "pct_over_50": 0.8
     },
@@ -87,5 +87,5 @@
     "or_gap_in_rfpa_pct": 98.4,
     "total_acres_covered": 38730452.0
   },
-  "generated_at": "2026-12-27T18:20:17+00:00"
+  "generated_at": "2026-12-28T23:10:57+00:00"
 }
