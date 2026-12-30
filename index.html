@@ -255,8 +255,8 @@
 
 <section class="stats" id="stats" aria-live="polite">
   <div class="stat"><div class="num" id="s-total">—</div><div class="label">Fire perimeters</div></div>
-  <div class="stat active"><div class="num" id="s-active">—</div><div class="label">Active</div></div>
-  <div class="stat"><div class="num" id="s-contained">—</div><div class="label">Contained</div></div>
+  <div class="stat active"><div class="num" id="s-active">—</div><div class="label">Not marked contained</div></div>
+  <div class="stat"><div class="num" id="s-contained">—</div><div class="label">Marked contained</div></div>
   <div class="stat"><div class="num" id="s-acres">—</div><div class="label">Total acres</div></div>
   <div class="stat"><div class="num" id="s-median">—</div><div class="label">Median km to station</div></div>
   <div class="stat"><div class="num" id="s-over50">—</div><div class="label">Fires beyond 50 km</div></div>
@@ -306,7 +306,7 @@
 
   // ---- Header + stats ----
   if (summary) {
-    $('kicker').textContent = `Year to date · ${summary.season_stage.toUpperCase()}`;
+    $('kicker').textContent = 'Year to date';
     $('s-total').textContent    = summary.n_total.toLocaleString();
     $('s-active').textContent   = summary.n_active.toLocaleString();
     $('s-contained').textContent= summary.n_contained.toLocaleString();
@@ -321,9 +321,8 @@
     )[0];
     let subtitle =
       `<strong>${summary.n_total.toLocaleString()}</strong> fire perimeters across California, Oregon, and Washington. ` +
-      `${summary.n_active} active` +
-      (summary.total_acres > 0 ? ` covering ${Math.round(summary.total_acres).toLocaleString()} acres` : '') +
-      `. Median distance to nearest station: <strong>${summary.median_dist} km</strong>.`;
+      `${Math.round(summary.total_acres).toLocaleString()} acres in all. The federal feed marks ${summary.n_contained.toLocaleString()} of them fully contained; most of the others never got a containment figure, so they may be long out. ` +
+      `Median distance to nearest station: <strong>${summary.median_dist} km</strong>.`;
     if (worst && worst.pct_over_50 > 15) {
       subtitle += ` <strong>${worst.state}</strong>: ${worst.pct_over_50}% of fires beyond 50 km.`;
     }
@@ -426,7 +425,7 @@
     layer.bindPopup(`
       <h3>${name}</h3>
       <div class="popup-row">
-        <span class="badge ${active ? 'active' : 'contained'}">${active ? 'Active' : 'Contained'}</span>
+        <span class="badge ${active ? 'active' : 'contained'}">${pct == null ? 'No containment listed' : active ? Math.round(Number(pct)) + '% contained' : 'Contained'}</span>
         ${state ? `<span style="margin-left:6px;color:var(--ink-gray);font-size:11px;">${state}</span>` : ''}
       </div>
       <div class="popup-row"><span class="k">Acres:</span> ${acres > 0 ? Math.round(acres).toLocaleString() : '—'}</div>
@@ -537,7 +536,7 @@
   legend.onAdd = function() {
     const div = L.DomUtil.create('div', 'legend');
     let html = `
-      <div><span class="swatch active-swatch"></span>Active fire</div>
+      <div><span class="swatch active-swatch"></span>Not marked contained</div>
       <div><span class="swatch contained-swatch"></span>Contained</div>
       <div><span class="station-mark"></span>Fire station</div>
     `;

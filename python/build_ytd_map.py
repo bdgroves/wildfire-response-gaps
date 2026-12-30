@@ -373,10 +373,10 @@ def draw_subtitle(ax, stats: dict) -> None:
     parts = [
         f"{stats['n_total']:,} fire perimeters across California, Oregon, "
         f"and Washington as of {datetime.now():%B %d, %Y}. ",
-        f"{stats['n_active']} fires remain active",
+        f"{stats['n_contained']} are marked fully contained",
     ]
     if stats["total_acres"] > 0:
-        parts.append(f" covering {round(stats['total_acres']):,} total acres")
+        parts.append(f", {round(stats['total_acres']):,} acres in all")
     parts.append(f". Median distance to nearest station: {stats['median_dist']} km.")
     r = stats.get("rfpa")
     if r and r["or_gap_fires"] > 0:
@@ -441,9 +441,9 @@ def draw_stat_overview(ax, stats: dict) -> None:
             ha="center", weight="bold", fontsize=32, color=FIRE_ACTIVE)
     ax.text(0.5, 0.60, "FIRE PERIMETERS", ha="center", fontsize=9, color=INK_GRAY)
     ax.plot([0.1, 0.9], [0.52, 0.52], color=INK_BROWN, alpha=0.3, linewidth=0.6)
-    ax.text(0.25, 0.42, f"{stats['n_active']}\nACTIVE",
+    ax.text(0.25, 0.42, f"{stats['n_active']}\nNOT MARKED\nCONTAINED",
             ha="center", weight="bold", fontsize=10, color=FIRE_ACTIVE)
-    ax.text(0.75, 0.42, f"{stats['n_contained']}\nCONTAINED",
+    ax.text(0.75, 0.42, f"{stats['n_contained']}\nMARKED\nCONTAINED",
             ha="center", weight="bold", fontsize=10, color=FIRE_CONTAINED)
     ax.plot([0.1, 0.9], [0.28, 0.28], color=INK_BROWN, alpha=0.3, linewidth=0.6)
     acres = (
@@ -491,7 +491,7 @@ def draw_stat_states(ax, stats: dict) -> None:
     for row in stats["by_state"]:
         lines.append(
             f"{row['state'].upper()}\n"
-            f"{row['n_fires']} fires  |  {row['n_active']} active  |  "
+            f"{row['n_fires']} fires  |  "
             f"{format_acres(row['total_acres'])} ac"
         )
     ax.text(0.08, 0.48, "\n\n".join(lines),
@@ -527,11 +527,10 @@ def draw_stat_stations(ax, stats: dict) -> None:
         return
     lines = []
     for row in stats["top_stations"]:
-        tag = f"{row['n_active']} active" if row["n_active"] > 0 else "all contained"
         lines.append(
             f"{row['nearest_station_name'].upper()}\n"
-            f"{row['n_fires']} fires  |  {tag}\n"
-            f"{format_acres(row['total_acres'])} ac  |  {row['mean_dist']} km avg"
+            f"{row['n_fires']} fires  |  {format_acres(row['total_acres'])} ac\n"
+            f"{row['mean_dist']} km away on average"
         )
     ax.text(0.05, 0.48, "\n\n".join(lines),
             fontsize=7.5, color=INK_BROWN, va="center", linespacing=1.35)

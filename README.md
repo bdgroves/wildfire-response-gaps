@@ -120,7 +120,7 @@ Requires Python 3.10+, GDAL, and standard geospatial libraries.
 
 - Projections: analysis and distance in EPSG:5070 (Albers Equal Area CONUS); display in Web Mercator for the interactive map.
 - Fire acreage takes the best available of `IncidentSize` (reported) or `poly_GISAcres` (measured from perimeter).
-- Active = `PercentContained` is null or below 100.
+- "Not marked contained" = `PercentContained` is null or below 100. Most of these are null: the feed never gets a final figure for many fires, so this is not a count of fires still burning (on Dec 29, 2026, 1,434 of 1,440 were null). The field is still called `n_active` in the summary file.
 
 ---
 
