@@ -31,6 +31,13 @@ from common import (
     log,
 )
 
+# Overpass turns away requests that don't say who is asking (HTTP 406), which is
+# why the monthly refresh failed from November 2026 to January 2027.
+HEADERS = {
+    "User-Agent": "wildfire-response-gaps/1.0 (+https://github.com/bdgroves/wildfire-response-gaps)",
+    "Accept": "application/json",
+}
+
 OVERPASS_TEMPLATE = """
 [out:json][timeout:120];
 (
@@ -48,9 +55,12 @@ def overpass_query(query: str, *, max_tries: int = 4) -> dict:
     for endpoint in OVERPASS_ENDPOINTS:
         for attempt in range(1, max_tries + 1):
             try:
-                r = requests.post(endpoint, data={"data": query}, timeout=180)
+                r = requests.post(endpoint, data={"data": query}, headers=HEADERS, timeout=180)
                 if r.status_code == 200:
-                    return r.json()
+                    payload = r.json()
+                    if payload.get("elements"):
+                        return payload
+                    raise ValueError("answered with no stations at all")
                 if r.status_code in (429, 502, 503, 504):
                     wait = 5 * (2 ** (attempt - 1))
                     log(f"{endpoint} → HTTP {r.status_code}, sleeping {wait}s",
