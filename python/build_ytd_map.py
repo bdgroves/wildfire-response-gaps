@@ -102,6 +102,19 @@ def format_acres(x: float) -> str:
 # Data loading
 # ---------------------------------------------------------------------------
 
+SEASON_YEAR = datetime.now().year   # main() sets it from the fires themselves
+
+
+def season_year(fires: gpd.GeoDataFrame) -> int:
+    """The year most of the fires were found in. In January the feed still holds last year's season."""
+    col = "attr_FireDiscoveryDateTime"
+    if col not in fires or fires[col].dropna().empty:
+        return datetime.now().year
+    d = fires[col].dropna()
+    d = pd.to_datetime(d, unit="ms") if pd.api.types.is_numeric_dtype(d) else pd.to_datetime(d, errors="coerce")
+    return int(d.dt.year.mode().iloc[0])
+
+
 def load_fires(allow_fetch: bool) -> gpd.GeoDataFrame:
     if FIRES_PATH.exists():
         _mylog(f"Reading {FIRES_PATH}")
@@ -434,7 +447,7 @@ def draw_caption(ax) -> None:
 
 def draw_stat_overview(ax, stats: dict) -> None:
     _panel(ax)
-    year = datetime.now().year
+    year = SEASON_YEAR
     ax.text(0.5, 0.93, f"{year} SEASON AT A GLANCE",
             ha="center", weight="bold", fontsize=11)
     ax.text(0.5, 0.72, f"{stats['n_total']:,}",
@@ -457,7 +470,7 @@ def draw_stat_overview(ax, stats: dict) -> None:
 
 def draw_stat_coverage(ax, stats: dict) -> None:
     _panel(ax)
-    year = datetime.now().year
+    year = SEASON_YEAR
     ax.text(0.5, 0.93, "RESPONSE COVERAGE", ha="center", weight="bold", fontsize=10)
     ax.text(0.5, 0.72, f"{stats['median_dist']} km",
             ha="center", weight="bold", fontsize=26, color=INK_BROWN)
@@ -496,7 +509,7 @@ def draw_stat_states(ax, stats: dict) -> None:
         )
     ax.text(0.08, 0.48, "\n\n".join(lines),
             fontsize=8, color=INK_BROWN, va="center", linespacing=1.4)
-    year = datetime.now().year
+    year = SEASON_YEAR
     ax.text(0.5, 0.06, f"CA/OR/WA | {year} season to date",
             ha="center", style="italic", fontsize=7, color=INK_GRAY)
 
@@ -680,7 +693,7 @@ def build_figure(
         hspace=0.02,
         left=0.005, right=0.995, top=0.995, bottom=0.005,
     )
-    draw_title(fig.add_subplot(outer[0]), datetime.now().year)
+    draw_title(fig.add_subplot(outer[0]), SEASON_YEAR)
     draw_subtitle(fig.add_subplot(outer[1]), stats)
     draw_legend_strip(fig.add_subplot(outer[2]), has_rfpa=(rfpa is not None))
 
@@ -758,6 +771,9 @@ def main() -> int:
         write_summary(empty_stats())
         return 0
 
+    global SEASON_YEAR
+    SEASON_YEAR = season_year(fires_raw)
+    _mylog(f"Season: {SEASON_YEAR}")
     fires = prep_fires(fires_raw)
     _mylog(f"After CA/OR/WA filter: {len(fires)}")
     if len(fires) == 0:

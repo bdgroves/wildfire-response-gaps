@@ -301,12 +301,19 @@
     fetch('data/rfpa_boundaries.geojson').then(r => r.ok ? r.json() : null).catch(() => null),
   ]);
 
-  const year = new Date().getFullYear();
+  // The year most of these fires were found in, not today's: in January the federal feed still holds last year's season.
+  const byYear = {};
+  (fires.features || []).forEach(f => {
+    const t = f.properties.attr_FireDiscoveryDateTime;
+    if (t) { const y = new Date(t).getFullYear(); byYear[y] = (byYear[y] || 0) + 1; }
+  });
+  const thisYear = new Date().getFullYear();
+  const year = +(Object.keys(byYear).sort((a, b) => byYear[b] - byYear[a])[0] || thisYear);
   $('title').textContent = `${year} West Coast Wildfire Season`;
 
   // ---- Header + stats ----
   if (summary) {
-    $('kicker').textContent = 'Year to date';
+    $('kicker').textContent = year === thisYear ? 'Year to date' : 'The full year';
     $('s-total').textContent    = summary.n_total.toLocaleString();
     $('s-active').textContent   = summary.n_active.toLocaleString();
     $('s-contained').textContent= summary.n_contained.toLocaleString();
