@@ -3,9 +3,9 @@
   "n_active": 1450,
   "n_contained": 134,
   "total_acres": 3678002.9,
-  "median_dist": 10.2,
-  "n_over_50": 134,
-  "pct_over_50": 8.5,
+  "median_dist": 9.5,
+  "n_over_50": 125,
+  "pct_over_50": 7.9,
   "season_stage": "peak",
   "by_state": [
     {
@@ -13,52 +13,34 @@
       "n_fires": 642,
       "n_active": 606,
       "total_acres": 914228.9,
-      "median_dist": 8.3,
-      "pct_over_50": 0.8
+      "median_dist": 7.9,
+      "pct_over_50": 0.5
     },
     {
       "state": "Oregon",
       "n_fires": 502,
       "n_active": 442,
       "total_acres": 2383103.1,
-      "median_dist": 20.9,
-      "pct_over_50": 25.5
+      "median_dist": 20.0,
+      "pct_over_50": 24.1
     },
     {
       "state": "California",
       "n_fires": 440,
       "n_active": 402,
       "total_acres": 380670.9,
-      "median_dist": 6.6,
+      "median_dist": 6.0,
       "pct_over_50": 0.2
     }
   ],
   "top_stations": [
     {
-      "nearest_station_name": "City of Antelope Fire Department Fire Station",
-      "n_fires": 44,
-      "n_active": 36,
-      "total_acres": 185725.7,
-      "mean_dist": 67.4,
-      "max_dist": 140.2,
-      "states": "Oregon"
-    },
-    {
       "nearest_station_name": "La Grande Fire House",
-      "n_fires": 37,
-      "n_active": 29,
-      "total_acres": 85587.9,
-      "mean_dist": 55.8,
-      "max_dist": 129.5,
-      "states": "Oregon"
-    },
-    {
-      "nearest_station_name": "Frenchglen Fire Guard Station",
       "n_fires": 32,
-      "n_active": 23,
-      "total_acres": 277821.5,
-      "mean_dist": 64.9,
-      "max_dist": 137.8,
+      "n_active": 26,
+      "total_acres": 24041.7,
+      "mean_dist": 58.3,
+      "max_dist": 129.5,
       "states": "Oregon"
     },
     {
@@ -72,20 +54,38 @@
     },
     {
       "nearest_station_name": "Arden Fire Station",
-      "n_fires": 30,
-      "n_active": 30,
-      "total_acres": 4572.3,
-      "mean_dist": 18.9,
+      "n_fires": 29,
+      "n_active": 29,
+      "total_acres": 4572.0,
+      "mean_dist": 18.7,
       "max_dist": 40.7,
       "states": "Washington"
+    },
+    {
+      "nearest_station_name": "Ione Rural Fire Protection District",
+      "n_fires": 28,
+      "n_active": 25,
+      "total_acres": 18063.3,
+      "mean_dist": 76.2,
+      "max_dist": 121.2,
+      "states": "Oregon"
+    },
+    {
+      "nearest_station_name": "City of Antelope Fire Department Fire Station",
+      "n_fires": 26,
+      "n_active": 21,
+      "total_acres": 180425.8,
+      "mean_dist": 49.4,
+      "max_dist": 140.2,
+      "states": "Oregon"
     }
   ],
   "rfpa": {
     "n_rfpa": 15,
-    "or_gap_fires": 128,
-    "or_gap_in_rfpa": 126,
-    "or_gap_in_rfpa_pct": 98.4,
+    "or_gap_fires": 121,
+    "or_gap_in_rfpa": 119,
+    "or_gap_in_rfpa_pct": 98.3,
     "total_acres_covered": 38730452.0
   },
-  "generated_at": "2027-01-02T19:57:57+00:00"
+  "generated_at": "2027-01-02T20:04:27+00:00"
 }
